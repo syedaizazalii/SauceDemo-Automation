@@ -7,9 +7,6 @@
     <test name="Login Test">
         <classes>
             <class name="TestCases">
-                <methods>
-                    <include name="sortPriceTest"></include>
-                </methods>
             </class>
         </classes>
     </test>
