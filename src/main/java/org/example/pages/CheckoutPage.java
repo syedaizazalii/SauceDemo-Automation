@@ -26,6 +26,7 @@ public class CheckoutPage {
         wait = new WebDriverWait(driver, Duration.ofSeconds(10));
     }
 
+    // Method 1: Three Parameters
     public void enterDetails(String first, String last, String postal) {
 
         WebElement firstField = wait.until(
@@ -51,13 +52,13 @@ public class CheckoutPage {
         String actualPostal = postalField.getAttribute("value");
 
         System.out.println("Expected First Name: " + first);
-       // System.out.println("Actual First Name: " + actualFirst);
+        // System.out.println("Actual First Name: " + actualFirst);
 
         System.out.println("Expected Last Name: " + last);
-       // System.out.println("Actual Last Name: " + actualLast);
+        // System.out.println("Actual Last Name: " + actualLast);
 
         System.out.println("Expected Postal Code: " + postal);
-       // System.out.println("Actual Postal Code: " + actualPostal);
+        // System.out.println("Actual Postal Code: " + actualPostal);
 
         if (!first.equals(actualFirst) ||
                 !last.equals(actualLast) ||
@@ -69,6 +70,13 @@ public class CheckoutPage {
         }
 
         System.out.println("Checkout Information Entered Successfully");
+    }
+
+    // Method 2: Two Parameters (Overloaded Method)
+    public void enterDetails(String first, String last) {
+
+        enterDetails(first, last, "77885");
+
     }
 
     public void clickContinue() {

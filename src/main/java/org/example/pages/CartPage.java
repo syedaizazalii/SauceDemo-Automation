@@ -61,6 +61,13 @@ public class CartPage {
         List<String> actualProducts = getCartProductNames();
         return actualProducts;
     }
+//    public boolean verifyProducts(String productName) {
+//
+//        List<String> actualProducts = getCartProductNames();
+//
+//        return actualProducts.contains(productName);
+//    }
+
     public void removeProduct() {
         wait.until(ExpectedConditions.elementToBeClickable(removeButton)).click();
     }
