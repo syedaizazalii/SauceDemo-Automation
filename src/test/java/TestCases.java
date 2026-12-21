@@ -383,13 +383,13 @@ public class TestCases extends BaseTest {
 @Test(priority = 15)
 public void productOverloadingTest() {
     loginPage.openLoginPage();
-    loginPage.login("standard_user", password);
+    loginPage.login(username, password);
     String name = inventoryPage.getFirstProductName();
     inventoryPage.printProduct(name);
     menuPage.logout();
 
     loginPage.openLoginPage();
-    loginPage.login("standard_user", password);
+    loginPage.login(username, password);
     String productName = inventoryPage.getFirstProductName();
     String productPrice = inventoryPage.getFirstProductPrice();
     inventoryPage.printProduct(productName, productPrice);

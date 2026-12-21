@@ -110,14 +110,14 @@ public class InventoryPage {
 
         return priceList;
     }
-    public int getCartCount() {
-        try {
-            WebElement badge = driver.findElement(cartBadge);
-            return Integer.parseInt(badge.getText());
-        } catch (Exception e) {
-            return 0;
-        }
-    }
+//    public int getCartCount() {
+//        try {
+//            WebElement badge = driver.findElement(cartBadge);
+//            return Integer.parseInt(badge.getText());
+//        } catch (Exception e) {
+//            return 0;
+//        }
+//    }
 //    public void printProduct(String name) {
 //
 //        System.out.println("Product Name: " + getHomeProductName());
