@@ -26,20 +26,19 @@ public class InventoryPage {
     private By sortDropdown = By.cssSelector("[data-test='product-sort-container']");
     private By allProductPrices = By.cssSelector("[data-test='inventory-item-price']");
     private By cartBadge = By.className("shopping_cart_badge");
-
+    private By itemName  = By.cssSelector("[data-test='inventory-item-name']");
+    private By itemprice = By.cssSelector("[data-test='inventory-item-price']");
     public InventoryPage(WebDriver driver) {
         this.driver = driver;
         wait = new WebDriverWait(driver, Duration.ofSeconds(10));
     }
     public String getFirstProductName() {
-
         List<WebElement> products = wait.until(
-                ExpectedConditions.visibilityOfAllElementsLocatedBy(By.cssSelector("[data-test='inventory-item-name']")));
+                ExpectedConditions.visibilityOfAllElementsLocatedBy(itemName));
         return products.get(0).getText();
     }
     public String getFirstProductPrice() {
-        List<WebElement> prices = wait.until(
-                ExpectedConditions.visibilityOfAllElementsLocatedBy(By.cssSelector("[data-test='inventory-item-price']")));
+        List<WebElement> prices = wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy((itemprice)));
         return prices.get(0).getText();
     }
     public String getLazyProductName() {
