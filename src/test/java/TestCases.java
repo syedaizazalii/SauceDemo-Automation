@@ -95,6 +95,8 @@ public class TestCases extends BaseTest {
         }
     }
 
+
+
     @Test(priority = 4)
     public void allUsersProductOrderTest() {
 
@@ -178,7 +180,8 @@ public class TestCases extends BaseTest {
             System.out.println("Cart Verified for: " + user);
 
             cartPage.clickCheckout();
-            checkoutPage.enterDetails("Aizaz", "Ali", "77885");
+           // checkoutPage.enterDetails("Aizaz", "Ali");
+            checkoutPage.enterDetails("Aizaz", "Ali", "12345");
             checkoutPage.clickContinue();
             checkoutPage.clickFinish();
 
@@ -323,4 +326,73 @@ public class TestCases extends BaseTest {
 //        System.out.println("Sauce Labs Bike Light");
         System.out.println("Cart Add/Remove Test Passed");
     }
+
+//    public void goToCheckout() {
+//
+//        loginPage.openLoginPage();
+//        loginPage.login(username, password);
+//        inventoryPage.addProductToCart("Sauce Labs Backpack");
+//        cartPage.openCart();
+//        cartPage.clickCheckout();
+//    }
+//    @Test(priority = 12)
+//    public void checkoutWithTwoParametersTest() {
+//
+//        goToCheckout();
+//
+//        checkoutPage.enterDetails("Aizaz", "Ali");
+//
+//        checkoutPage.clickContinue();
+//        checkoutPage.clickFinish();
+//
+//        Assert.assertTrue(checkoutPage.verifyOrder());
+//
+//        System.out.println("Two Parameters Test Passed");
+//
+//        menuPage.logout();
+//    }
+//    @Test(priority = 13)
+//    public void checkoutWithThreeParametersTest() {
+//
+//        goToCheckout();
+//
+//        checkoutPage.enterDetails("Aizaz", "Ali", "85285");
+//
+//        checkoutPage.clickContinue();
+//        checkoutPage.clickFinish();
+//
+//        Assert.assertTrue(checkoutPage.verifyOrder());
+//
+//        System.out.println("Three Parameters Test Passed");
+//
+//        menuPage.logout();
+//    }
+//@Test(priority = 14)
+//public void loginWithSplitUsernameTest() throws InterruptedException {
+//
+//    loginPage.openLoginPage();
+////    Thread.sleep(1000);
+//    loginPage.login("standard", "user", password);
+//
+//    Assert.assertTrue(loginPage.verifyLogin(), "Split username login failed");
+//
+//    System.out.println("Split Username Login Test Passed");
+//
+//    menuPage.logout();
+//}
+@Test(priority = 15)
+public void productOverloadingTest() {
+    loginPage.openLoginPage();
+    loginPage.login(username, password);
+    String name = inventoryPage.getFirstProductName();
+    inventoryPage.printProduct(name);
+    menuPage.logout();
+
+    loginPage.openLoginPage();
+    loginPage.login(username, password);
+    String productName = inventoryPage.getFirstProductName();
+    String productPrice = inventoryPage.getFirstProductPrice();
+    inventoryPage.printProduct(productName, productPrice);
+    menuPage.logout();
+}
 }

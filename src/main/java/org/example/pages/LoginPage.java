@@ -35,6 +35,13 @@ public class LoginPage {
         driver.findElement(loginButton).click();
     }
 
+//    public void login(String first, String second, String password) {
+//
+//        String username = first + "_" + second;
+//
+//        login(username, password);
+//    }
+
     public boolean verifyLogin() {
         try {
             wait.until(ExpectedConditions.visibilityOfElementLocated(inventoryPage));

@@ -19,7 +19,6 @@ public class InventoryPage {
     private By lazyProductPrice = By.cssSelector("[data-test='lazy-load-item-4-price']");
 
     private By homeProductName = By.xpath("//div[@data-test='inventory-item-name' and text()='Sauce Labs Backpack']");
-
     private By homeProductPrice = By.xpath("//div[@data-test='inventory-item-name' and text()='Sauce Labs Backpack']/ancestor::div[contains(@class,'inventory_item')]//div[@data-test='inventory-item-price']");
 
     private By addToCartButton = By.id("add-to-cart-sauce-labs-backpack");
@@ -27,12 +26,21 @@ public class InventoryPage {
     private By sortDropdown = By.cssSelector("[data-test='product-sort-container']");
     private By allProductPrices = By.cssSelector("[data-test='inventory-item-price']");
     private By cartBadge = By.className("shopping_cart_badge");
-
+    private By itemName  = By.cssSelector("[data-test='inventory-item-name']");
+    private By itemprice = By.cssSelector("[data-test='inventory-item-price']");
     public InventoryPage(WebDriver driver) {
         this.driver = driver;
         wait = new WebDriverWait(driver, Duration.ofSeconds(10));
     }
-
+    public String getFirstProductName() {
+        List<WebElement> products = wait.until(
+                ExpectedConditions.visibilityOfAllElementsLocatedBy(itemName));
+        return products.get(0).getText();
+    }
+    public String getFirstProductPrice() {
+        List<WebElement> prices = wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy((itemprice)));
+        return prices.get(0).getText();
+    }
     public String getLazyProductName() {
         WebElement product = wait.until(
                 ExpectedConditions.visibilityOfElementLocated(lazyProductName));
@@ -46,8 +54,7 @@ public class InventoryPage {
     }
 
     public String getHomeProductName() {
-        WebElement product = wait.until(
-                ExpectedConditions.visibilityOfElementLocated(homeProductName));
+        WebElement product = wait.until(ExpectedConditions.visibilityOfElementLocated(homeProductName));
         return product.getText();
     }
 
@@ -102,12 +109,33 @@ public class InventoryPage {
 
         return priceList;
     }
-    public int getCartCount() {
-        try {
-            WebElement badge = driver.findElement(cartBadge);
-            return Integer.parseInt(badge.getText());
-        } catch (Exception e) {
-            return 0;
-        }
+//    public int getCartCount() {
+//        try {
+//            WebElement badge = driver.findElement(cartBadge);
+//            return Integer.parseInt(badge.getText());
+//        } catch (Exception e) {
+//            return 0;
+//        }
+//    }
+//    public void printProduct(String name) {
+//
+//        System.out.println("Product Name: " + getHomeProductName());
+//    }
+//
+//    public void printProduct(String name, String price) {
+//
+//        System.out.println("Product Name: " + getHomeProductName());
+//        System.out.println("Product Price: " + getHomeProductPrice());
+//    }
+// First method: Only name
+// First method: Only product name
+public void printProduct(String name) {
+
+    System.out.println("Product Name: " + name);
+}
+    public void printProduct(String name, String price) {
+
+        System.out.println("Product Name: " + name);
+        System.out.println("Product Price: " + price);
     }
 }
